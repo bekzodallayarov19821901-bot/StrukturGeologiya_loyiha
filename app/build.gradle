@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'uz.tdtu.strukturgeo'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'uz.tdtu.strukturgeo'
+        minSdk 21
+        targetSdk 35
+        // Har yangi versiyada versionCode ni 1 ga oshiring (2, 3, ...)
+        versionCode 3
+        versionName '1.2'
+    }
+
+    // Imzo kaliti repozitoriyda saqlanmaydi: GitHub Actions uni har yig'ishda yaratadi
+    // va SIGNING_KEYSTORE / SIGNING_PASSWORD o'zgaruvchilari orqali beradi.
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('SIGNING_KEYSTORE') ?: 'release.keystore')
+            storePassword System.getenv('SIGNING_PASSWORD')
+            keyAlias 'strukturgeo'
+            keyPassword System.getenv('SIGNING_PASSWORD')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
