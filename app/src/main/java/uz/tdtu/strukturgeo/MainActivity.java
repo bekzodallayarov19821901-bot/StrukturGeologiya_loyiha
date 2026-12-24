@@ -79,7 +79,7 @@ public class MainActivity extends Activity {
         }
 
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
-            web.loadUrl(START_URL);
+            web.loadUrl(START_URL + "?lang=" + getString(R.string.default_lang));
         }
     }
 

@@ -49,18 +49,21 @@ jobs:
 
       - name: APK imzosini tekshirish
         run: |
-          APK=app/build/outputs/apk/release/app-release.apk
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$BT/apksigner" verify --verbose "$APK"
-          "$BT/aapt2" dump badging "$APK" | head -5
-          cp "$APK" StrukturGeologiya.apk
-          ls -lh StrukturGeologiya.apk
+          for F in uz ru; do
+            APK=app/build/outputs/apk/$F/release/app-$F-release.apk
+            "$BT/apksigner" verify --verbose "$APK"
+            "$BT/aapt2" dump badging "$APK" | head -3
+          done
+          cp app/build/outputs/apk/uz/release/app-uz-release.apk StrukturGeologiya.apk
+          cp app/build/outputs/apk/ru/release/app-ru-release.apk StrukturGeologiya-RU.apk
+          ls -lh StrukturGeologiya*.apk
 
-      - name: APK'ni yuklab olishga tayyorlash
+      - name: APK'larni yuklab olishga tayyorlash
         uses: actions/upload-artifact@v4
         with:
           name: StrukturGeologiya-APK
-          path: StrukturGeologiya.apk
+          path: StrukturGeologiya*.apk
           if-no-files-found: error
 
       - name: APK'ni Releases sahifasiga joylash
@@ -70,7 +73,7 @@ jobs:
         run: |
           VER=$(grep versionName app/build.gradle | sed "s/.*'\(.*\)'.*/\1/")
           TAG="v${VER}-${{ github.run_number }}"
-          gh release create "$TAG" StrukturGeologiya.apk \
+          gh release create "$TAG" StrukturGeologiya.apk StrukturGeologiya-RU.apk \
             --title "Struktur geologiya ${VER} (${{ github.run_number }})" \
-            --notes "Telefonga o'rnatish uchun StrukturGeologiya.apk faylini yuklab oling." \
+            --notes "StrukturGeologiya.apk — o'zbekcha nashr. StrukturGeologiya-RU.apk — ruscha nashr (Структурная геология)." \
             --latest

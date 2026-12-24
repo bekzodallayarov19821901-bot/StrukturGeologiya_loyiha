@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Struktur geologiya</string>
+    <!-- app_name va default_lang app/build.gradle dagi nashrlar (uz/ru) orqali beriladi -->
 </resources>
